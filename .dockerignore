@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+.git
+.vercel
+.agents
+.codex
+.aws
+**/.env
+**/.env.*
+**/*.db
+**/*.db-shm
+**/*.db-wal
+backend/uploads
