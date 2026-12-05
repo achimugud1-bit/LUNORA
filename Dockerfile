@@ -1,10 +1,11 @@
-FROM node:22-bookworm-slim AS build
+FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY frontend/package*.json frontend/
 RUN npm ci --prefix frontend
 COPY frontend/ frontend/
+COPY scripts/check-assets.mjs scripts/check-assets.mjs
 RUN npm run build --prefix frontend
-FROM node:22-bookworm-slim
+FROM node:24-bookworm-slim
 WORKDIR /app
 COPY backend/package*.json backend/
 RUN npm ci --prefix backend --omit=dev

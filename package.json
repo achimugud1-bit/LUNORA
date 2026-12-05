@@ -16,14 +16,16 @@
     "db:migrate": "npm --prefix backend run db:migrate",
     "db:seed": "npm --prefix backend run db:seed",
     "db:promote": "npm --prefix backend run db:promote",
-    "typecheck": "npm --prefix frontend exec tsc -- --noEmit -p tsconfig.json",
+    "typecheck": "npm --prefix frontend run typecheck",
     "lint": "npm --prefix frontend run lint",
     "verify": "npm run typecheck && npm run lint && npm run build && npm run test:unit",
     "test": "npm run test:unit && npm run test:api",
     "test:api": "npm --prefix backend run test",
-    "test:unit": "npm --prefix frontend run test"
+    "test:unit": "npm --prefix frontend run test",
+    "check:assets": "node scripts/check-assets.mjs",
+    "test:production": "npm run build && node scripts/test-production.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   }
 }
